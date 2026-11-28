@@ -1351,6 +1351,84 @@
         radial-gradient(circle at 88% 90%, rgba(167, 139, 250, 0.20) 0%, transparent 44%),
         linear-gradient(145deg, #dcf6ea 0%, #dde4fa 50%, #e9e4fc 100%);
     }
+
+    /* ===== v7: bottom bar removed; round "next" icon in the bottom-right corner ===== */
+    .bottom-nav { display: none !important; }
+    #corner-next {
+      position: fixed;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 60;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(139, 63, 190, 0.45);
+      transition: transform 0.2s ease, opacity 0.3s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #corner-next svg { width: 28px; height: 28px; display: block; }
+    #corner-next::after {
+      content: '';
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 2px solid rgba(244, 114, 182, 0.55);
+      animation: nextPulse 2.2s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes nextPulse {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    #corner-next:hover { transform: scale(1.08); box-shadow: 0 14px 30px rgba(139, 63, 190, 0.55); }
+    #corner-next:active { transform: scale(0.95); }
+    body[data-slide="3"] #corner-next { opacity: 0; pointer-events: none; }
+    @media (max-width: 760px) {
+      #corner-next { width: 54px; height: 54px; right: 14px; bottom: 14px; }
+      .slide { padding-bottom: 86px; }
+    }
+
+    /* ===== v8: matching "previous" icon in the bottom-left corner ===== */
+    #corner-prev {
+      position: fixed;
+      left: max(18px, env(safe-area-inset-left));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 60;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(139, 63, 190, 0.45);
+      transition: transform 0.2s ease, opacity 0.3s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #corner-prev svg { width: 28px; height: 28px; display: block; }
+    #corner-prev::after {
+      content: '';
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 2px solid rgba(167, 139, 250, 0.55);
+      animation: nextPulse 2.2s ease-out infinite;
+      pointer-events: none;
+    }
+    #corner-prev:hover { transform: scale(1.08); box-shadow: 0 14px 30px rgba(139, 63, 190, 0.55); }
+    #corner-prev:active { transform: scale(0.95); }
+    body[data-slide="1"] #corner-prev { opacity: 0; pointer-events: none; }
+    @media (max-width: 760px) {
+      #corner-prev { width: 54px; height: 54px; left: 14px; bottom: 14px; }
+    }
   </style>
 </head>
 <body data-slide="1">
@@ -1666,6 +1744,14 @@
     <button class="mini-action" id="btn-confetti" title="Celebrate (C)" aria-label="Launch confetti">🎉</button>
   </nav>
 
+  <button id="corner-prev" type="button" aria-label="Previous slide" title="Previous slide">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
+  </button>
+
+  <button id="corner-next" type="button" aria-label="Next slide" title="Next slide">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+  </button>
+
   <script>
     (() => {
       // Cute floating SVG & kawaii sticker icons (including Graduation Cap!)
@@ -1919,6 +2005,8 @@
       });
 
       btnConfetti.addEventListener('click', () => launchConfetti(90));
+      document.getElementById('corner-next').addEventListener('click', () => btnNext.click());
+      document.getElementById('corner-prev').addEventListener('click', () => btnPrev.click());
 
       function toggleFullscreen() {
         if (!document.fullscreenElement) {
